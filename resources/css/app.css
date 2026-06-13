@@ -1,0 +1,287 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+/* CUSTOM CORE SCROLLBARS */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 99px;
+    border: 2px solid #F8FAFC;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #22C55E;
+}
+
+/* Perbaikan chat bubble */
+#chat-messages .inline-block {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    max-width: 85% !important;
+}
+
+#chat-messages .text-left .inline-block {
+    background-color: #f9fafb;
+    border: 1px solid #e2e8f0;
+    color: #0f172a;
+}
+
+#chat-messages .text-right .inline-block {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Scrollbar chat */
+#chat-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+#chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+#chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* COMPONENT STYLES LAYER */
+@layer components {
+
+    /* GLASSMORPHISM UTILITIES */
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    /* SCROLLED NAVBAR CUSTOM DEFINITION */
+    #navbar {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: padding, background-color, border-color, box-shadow;
+    }
+
+    #navbar.scrolled {
+        padding-top: 0.375rem !important; /* py-1.5 */
+        padding-bottom: 0.375rem !important; /* py-1.5 */
+        background-color: rgba(255, 255, 255, 0.9) !important; /* bg-white/90 */
+        backdrop-filter: blur(24px) !important; /* backdrop-blur-2xl */
+        box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.05), 0 4px 6px -2px rgba(15, 23, 42, 0.05) !important; /* shadow-lg */
+        border-color: rgba(203, 213, 225, 0.8) !important; /* border-slate-300 */
+    }
+
+    #navbar.scrolled .nav-link {
+        padding-left: 0.875rem !important; /* px-3.5 */
+        padding-right: 0.875rem !important; /* px-3.5 */
+    }
+
+    /* NAVIGATION LINK BASE TRANSITIONS */
+    .nav-link {
+        transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: color, background-color;
+    }
+
+    /* ACTIVE NAV LINK STATE */
+    .nav-link.active {
+        color: #22C55E !important;
+        background-color: rgba(34, 197, 94, 0.08) !important;
+    }
+
+    .nav-link.active:hover {
+        background-color: rgba(34, 197, 94, 0.12) !important;
+    }
+
+    /* ARROW INDICATOR */
+    .arrow-indicator {
+        display: inline-block;
+        font-size: 0.875rem; /* text-sm */
+        line-height: 1;
+        text-shadow: 0 0 2px rgba(34, 197, 94, 0.3);
+        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: transform, opacity;
+    }
+
+    /* Default state for arrow inside inactive link */
+    .nav-link .arrow-indicator {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    /* Active state arrow indicator — ignores inline Tailwind classes */
+    .nav-link.active .arrow-indicator {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+
+    /* BACKGROUND CANVAS WILL-CHANGE OPTIMIZATION */
+    #bg-canvas {
+        will-change: transform;
+    }
+
+    /* INTERACTIVE SKILLS CARDS */
+    .skill-card {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+        will-change: transform, opacity;
+    }
+
+    .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: #22C55E !important;
+        box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.08), 0 8px 10px -6px rgba(34, 197, 94, 0.08) !important;
+    }
+
+    /* INTERACTIVE PROJECTS CARDS — same height with h-full and flex column layout */
+    .project-card {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+        will-change: transform, opacity;
+    }
+
+    .project-card:hover {
+        transform: scale(1.02);
+        border-color: rgba(34, 197, 94, 0.3) !important;
+        box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(34, 197, 94, 0.04) !important;
+    }
+
+    /* REVEAL ON SCROLL ITEMS */
+    .reveal-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity;
+    }
+
+    .reveal-item.revealed {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* TIMELINE DYNAMIC FILL LINES — animate height 0% to 100% on scroll (0.8s) */
+    .timeline-progress-fill,
+    .timeline-main-fill {
+        height: 0%;
+        transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        will-change: height;
+    }
+
+    /* BUTTON CLICK RIPPLES */
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        background-color: rgba(255, 255, 255, 0.35);
+        pointer-events: none;
+    }
+
+    @keyframes ripple-animation {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+
+    /* AMBIENT ROTATING GRADIENTS BLOBS */
+    @keyframes blob {
+        0% {
+            transform: translate(0px, 0px) scale(1);
+        }
+        33% {
+            transform: translate(30px, -50px) scale(1.1);
+        }
+        66% {
+            transform: translate(-20px, 20px) scale(0.95);
+        }
+        100% {
+            transform: translate(0px, 0px) scale(1);
+        }
+    }
+
+    .animate-blob {
+        animation: blob 10s infinite alternate ease-in-out;
+    }
+
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+
+    /* MOCKUP SHIELDS FLOAT ENGINE — translateY -8px→8px, 5s duration, subtle rotate ±1deg */
+    @keyframes float {
+        0% {
+            transform: translateY(-8px) rotate(-1deg);
+        }
+        50% {
+            transform: translateY(8px) rotate(1deg);
+        }
+        100% {
+            transform: translateY(-8px) rotate(-1deg);
+        }
+    }
+
+    .animate-float {
+        animation: float 5s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    /* VISIBILITY TRANSITIONS KEYFRAMES */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .animate-fadeIn {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fadeUp {
+        animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+}
